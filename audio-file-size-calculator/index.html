@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio file size calculator: WAV and MP3 size per minute</title>
+<meta name="description" content="Work out how big a WAV or MP3 file will be from sample rate, bit depth, channels and length, with lookup tables for common settings.">
+<link rel="canonical" href="https://mixbeatly.github.io/audio-file-size-calculator/">
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}
+h1{font-size:1.8rem;line-height:1.2} table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right} th[scope=row],thead th{text-align:left;background:#f4f4f7}
+input,select{font:inherit;padding:.3rem .5rem} code{background:#f4f4f7;padding:0 .25rem} .box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Audio file size calculator</h1>
+<p>Uncompressed audio (WAV) has a size that you can calculate exactly. Compressed audio (MP3) is set by its bitrate. Enter your settings to see the file size, or use the tables below.</p>
+<div class="box">
+<p><label for="sr">Sample rate </label><select id="sr"><option value="44100" selected>44.1 kHz</option><option value="48000">48 kHz</option><option value="96000">96 kHz</option></select>
+<label for="bits"> Bit depth </label><select id="bits"><option value="16" selected>16-bit</option><option value="24">24-bit</option></select>
+<label for="ch"> Channels </label><select id="ch"><option value="2" selected>Stereo</option><option value="1">Mono</option></select>
+<label for="min"> Minutes </label><input id="min" type="number" min="0" step="0.1" value="3" style="width:5rem"></p>
+<p>Uncompressed WAV size: <strong id="wav">31.75 MB</strong></p>
+<p><label for="kbps">MP3 bitrate </label><select id="kbps"><option>96</option><option selected>128</option><option>192</option><option>256</option><option>320</option></select> kbps: <strong id="mp3">2.88 MB</strong></p>
+</div>
+<h2>WAV size per minute</h2>
+<table>
+<caption>Uncompressed PCM, sizes in megabytes (1 MB = 1,000,000 bytes)</caption>
+<thead><tr><th>Use</th><th>Settings</th><th>MB per minute</th><th>GB per hour</th></tr></thead>
+<tbody>
+<tr><th scope="row">CD quality</th><td>44.1 kHz / 16-bit / stereo</td><td>10.58</td><td>0.64</td></tr>
+<tr><th scope="row">CD quality, mono</th><td>44.1 kHz / 16-bit / mono</td><td>5.29</td><td>0.32</td></tr>
+<tr><th scope="row">Video standard</th><td>48 kHz / 16-bit / stereo</td><td>11.52</td><td>0.69</td></tr>
+<tr><th scope="row">Studio</th><td>48 kHz / 24-bit / stereo</td><td>17.28</td><td>1.04</td></tr>
+<tr><th scope="row">High resolution</th><td>96 kHz / 24-bit / stereo</td><td>34.56</td><td>2.07</td></tr>
+</tbody>
+</table>
+<h2>MP3 size per minute</h2>
+<table>
+<caption>Constant bitrate</caption>
+<thead><tr><th>Bitrate</th><th>MB per minute</th><th>GB per hour</th></tr></thead>
+<tbody>
+<tr><th scope="row">96 kbps</th><td>0.72</td><td>0.043</td></tr>
+<tr><th scope="row">128 kbps</th><td>0.96</td><td>0.058</td></tr>
+<tr><th scope="row">192 kbps</th><td>1.44</td><td>0.086</td></tr>
+<tr><th scope="row">256 kbps</th><td>1.92</td><td>0.115</td></tr>
+<tr><th scope="row">320 kbps</th><td>2.40</td><td>0.144</td></tr>
+</tbody>
+</table>
+<h2>The formulas</h2>
+<p>WAV bytes = <code>sample rate x (bit depth / 8) x channels x seconds</code>. CD quality stereo is 44,100 x 2 x 2 = 176,400 bytes per second, or 10.58 MB per minute. MP3 bytes = <code>bitrate x seconds / 8</code>, so 128 kbps is 16,000 bytes per second, or 0.96 MB per minute. Real files add a small header, and variable-bitrate MP3 files vary around their average.</p>
+<h2>Changing the size of a file</h2>
+<p>To shrink a WAV, convert it to MP3 or lower its sample rate or channel count with an <a href="https://mixbeatly.com/audio-converter/">audio converter</a>. To pull the sound out of a video as a separate audio file, use a <a href="https://mixbeatly.com/video-to-audio/">video to audio tool</a>.</p>
+<p><a href="/">More guides and notes</a> from Mixbeatly, free browser music and audio tools.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function calc(){
+ var m=parseFloat($('min').value); if(isNaN(m)||m<0) return;
+ var wav=parseFloat($('sr').value)*(parseFloat($('bits').value)/8)*parseFloat($('ch').value)*m*60/1e6;
+ var mp3=parseFloat($('kbps').value)*1000/8*m*60/1e6;
+ $('wav').textContent=wav.toFixed(2)+' MB'; $('mp3').textContent=mp3.toFixed(2)+' MB';
+}
+['sr','bits','ch','min','kbps'].forEach(function(i){$(i).addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
