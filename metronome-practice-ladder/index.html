@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metronome practice ladder: step up to your target tempo</title>
+<meta name="description" content="Plan a practice session that builds a fast passage gradually. Enter your target BPM, starting percentage and step size to get a ladder of metronome settings.">
+<link rel="canonical" href="https://mixbeatly.github.io/metronome-practice-ladder/">
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}
+h1{font-size:1.8rem;line-height:1.2} table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right} th[scope=row],thead th{text-align:left;background:#f4f4f7}
+input{font:inherit;padding:.3rem .5rem;width:6rem} .box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Metronome practice ladder</h1>
+<p>The most reliable way to play something fast is to play it slowly, cleanly, and then raise the tempo in small steps. This page turns a target tempo into a ladder of settings, so you always know the next number to dial in.</p>
+<div class="box">
+<p><label for="target">Target BPM </label><input id="target" type="number" min="30" max="300" step="1" value="120">
+<label for="start"> Start at % </label><input id="start" type="number" min="30" max="95" step="1" value="60">
+<label for="step"> Step % </label><input id="step" type="number" min="1" max="20" step="1" value="5"></p>
+</div>
+<table>
+<caption>Ladder for a target of <span id="shown">120</span> BPM</caption>
+<thead><tr><th>Step</th><th>Share of target</th><th>Metronome BPM</th></tr></thead>
+<tbody id="rows">
+<tr><th scope="row">1</th><td>60%</td><td>72</td></tr>
+<tr><th scope="row">2</th><td>65%</td><td>78</td></tr>
+<tr><th scope="row">3</th><td>70%</td><td>84</td></tr>
+<tr><th scope="row">4</th><td>75%</td><td>90</td></tr>
+<tr><th scope="row">5</th><td>80%</td><td>96</td></tr>
+<tr><th scope="row">6</th><td>85%</td><td>102</td></tr>
+<tr><th scope="row">7</th><td>90%</td><td>108</td></tr>
+<tr><th scope="row">8</th><td>95%</td><td>114</td></tr>
+<tr><th scope="row">9</th><td>100%</td><td>120</td></tr>
+</tbody>
+</table>
+<h2>How to use it</h2>
+<ol>
+<li>Start at the first step and play the passage cleanly, with no stops and no mistakes, a few times in a row.</li>
+<li>Move up one rung only when it feels easy. If you make a mistake on a new step, go back one rung rather than pushing through.</li>
+<li>Stop each session a rung or two below your top speed. Fast playing is built from tidy slow playing, and ending cleanly keeps the habit.</li>
+</ol>
+<p>A start of 60 to 70 percent of the target and steps of about 5 percent are a good default. Use smaller steps for difficult passages and larger ones for material you already half know.</p>
+<h2>Set the click</h2>
+<p>Type each tempo into a <a href="https://mixbeatly.com/metronome/">free online metronome</a> as you climb. If you are working from a recording and do not know the target, find it first with a <a href="https://mixbeatly.com/tap-tempo/">tap tempo tool</a> or a <a href="https://mixbeatly.com/bpm-detector/">BPM detector</a>. To practise along with the real track at a slower speed without changing its pitch, use the <a href="https://mixbeatly.com/tempo-changer/">tempo changer</a>.</p>
+<p><a href="/">More guides and notes</a> from Mixbeatly, free browser music and audio tools.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function calc(){
+ var t=parseFloat($('target').value),s=parseFloat($('start').value),st=parseFloat($('step').value);
+ if(!(t>0&&s>0&&st>0&&s<100)) return;
+ var out=[]; for(var p=s;p<=100.0001;p+=st){out.push([Math.round(p*10)/10,Math.round(t*p/100)]);}
+ if(out[out.length-1][0]!==100) out.push([100,Math.round(t)]);
+ $('shown').textContent=t;
+ $('rows').innerHTML=out.map(function(r,i){return '<tr><th scope="row">'+(i+1)+'</th><td>'+r[0]+'%</td><td>'+r[1]+'</td></tr>';}).join('');
+}
+['target','start','step'].forEach(function(i){$(i).addEventListener('input',calc)});
+})();
+</script>
+</body>
+</html>
