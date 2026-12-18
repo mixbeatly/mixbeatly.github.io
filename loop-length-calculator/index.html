@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop length calculator: bars and BPM to seconds</title>
+<meta name="description" content="Work out how long a loop, bar or section lasts in seconds from its BPM, number of bars and beats per bar, and the BPM that makes a loop fit a given length.">
+<link rel="canonical" href="https://mixbeatly.github.io/loop-length-calculator/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1f2430}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d5d9e0;padding:.4rem .6rem;text-align:left}th{background:#f2f4f8}input{font:inherit;padding:.3rem .5rem;width:9rem}.calc{background:#f7f8fb;border:1px solid #d5d9e0;border-radius:8px;padding:1rem;margin:1rem 0}a{color:#1a56c4}footer{margin-top:3rem;font-size:.9rem;color:#566}</style>
+</head>
+<body>
+<p><a href="/">Mixbeatly resources</a></p>
+<h1>Loop length calculator</h1>
+<p>The length of a loop in seconds is <strong>bars x beats per bar x 60 / BPM</strong>. Use the calculator, or work backwards to find the BPM that makes a loop exactly fit a given length.</p>
+<div class="calc"><p><label>BPM <input id="bpm" type="number" value="120" step="0.1"></label> <label>Bars <input id="bars" type="number" value="4"></label> <label>Beats per bar <input id="bpb" type="number" value="4"></label></p><p>Length: <strong id="len">8</strong> seconds</p><p><label>Wanted length (s) <input id="want" type="number" value="8" step="0.01"></label> = <strong id="needbpm">120</strong> BPM for the bars and beats above</p></div>
+<h2>Common tempos, 4/4 time</h2>
+<table>
+<tr><th>BPM</th><th>1 bar</th><th>4 bars</th><th>8 bars</th></tr>
+<tr><td>70</td><td>3.429 s</td><td>13.714 s</td><td>27.429 s</td></tr>
+<tr><td>80</td><td>3 s</td><td>12 s</td><td>24 s</td></tr>
+<tr><td>90</td><td>2.667 s</td><td>10.667 s</td><td>21.333 s</td></tr>
+<tr><td>100</td><td>2.4 s</td><td>9.6 s</td><td>19.2 s</td></tr>
+<tr><td>110</td><td>2.182 s</td><td>8.727 s</td><td>17.455 s</td></tr>
+<tr><td>120</td><td>2 s</td><td>8 s</td><td>16 s</td></tr>
+<tr><td>128</td><td>1.875 s</td><td>7.5 s</td><td>15 s</td></tr>
+<tr><td>140</td><td>1.714 s</td><td>6.857 s</td><td>13.714 s</td></tr>
+<tr><td>150</td><td>1.6 s</td><td>6.4 s</td><td>12.8 s</td></tr>
+<tr><td>174</td><td>1.379 s</td><td>5.517 s</td><td>11.034 s</td></tr>
+</table>
+<h2>Using it</h2>
+<ul><li>If you do not know the tempo of a loop, measure it with the <a href="https://mixbeatly.com/tap-tempo/">Mixbeatly tap tempo tool</a> or the <a href="https://mixbeatly.com/bpm-detector/">BPM detector</a>, then plug the BPM in here.</li><li>To cut a sample to an exact bar boundary, find the length above and trim to it with the <a href="https://mixbeatly.com/audio-trimmer/">audio trimmer</a>.</li><li>To practise along with a steady click at the same tempo, use the <a href="https://mixbeatly.com/metronome/">metronome</a>. See also the <a href="/bpm-to-ms/">BPM to milliseconds calculator</a> for delay times.</li></ul>
+<script>
+var $=function(i){return document.getElementById(i)};
+function up(){var b=parseFloat($("bpm").value),n=parseFloat($("bars").value),p=parseFloat($("bpb").value),w=parseFloat($("want").value);$("len").textContent=(b>0&&n>0&&p>0)?(+(n*p*60/b).toFixed(3)).toString():"-";$("needbpm").textContent=(w>0&&n>0&&p>0)?(+(n*p*60/w).toFixed(2)).toString():"-"}
+["bpm","bars","bpb","want"].forEach(function(i){$(i).addEventListener("input",up)});up();
+</script>
+<footer><p>Maintained by the team behind <a href="https://mixbeatly.com/">Mixbeatly</a>, free audio tools that run in your browser. More calculators: <a href="/">all resources</a>.</p></footer>
+</body>
+</html>
