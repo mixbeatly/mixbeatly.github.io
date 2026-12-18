@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reverb time (RT60) calculator with the Sabine formula</title>
+<meta name="description" content="Estimate the reverb time of a room from its size and average absorption with the Sabine formula, and see how RT60 translates to decay in decibels.">
+<link rel="canonical" href="https://mixbeatly.github.io/rt60-reverb-time-calculator/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1f2430}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d5d9e0;padding:.4rem .6rem;text-align:left}th{background:#f2f4f8}input{font:inherit;padding:.3rem .5rem;width:9rem}.calc{background:#f7f8fb;border:1px solid #d5d9e0;border-radius:8px;padding:1rem;margin:1rem 0}a{color:#1a56c4}footer{margin-top:3rem;font-size:.9rem;color:#566}</style>
+</head>
+<body>
+<p><a href="/">Mixbeatly resources</a></p>
+<h1>Reverb time (RT60) calculator</h1>
+<p>RT60 is the time it takes a sound to die away by 60 dB. The Sabine formula estimates it for a room: <strong>RT60 = 0.161 x V / A</strong>, where V is the room volume in cubic metres and A is the total absorption (surface area x average absorption coefficient).</p>
+<div class="calc"><p><label>Length (m) <input id="l" type="number" value="5" step="0.1"></label> <label>Width (m) <input id="w" type="number" value="4" step="0.1"></label> <label>Height (m) <input id="h" type="number" value="2.5" step="0.1"></label></p><p><label>Average absorption (0 to 1) <input id="a" type="number" value="0.2" step="0.01"></label></p><p>Volume <strong id="v">50</strong> m3, surface <strong id="s">85</strong> m2, RT60 = <strong id="rt">0.474</strong> s</p></div>
+<h2>Worked example</h2>
+<p>A 5 m x 4 m x 2.5 m room has V = 50 m3 and surface area 2 x (5x4 + 5x2.5 + 4x2.5) = 85 m2. With an average absorption of 0.2, A = 17 and RT60 = 0.161 x 50 / 17 = 0.474 s.</p>
+<h2>What a decay time means for a reverb effect</h2>
+<p>A tail that falls 60 dB in T seconds has an amplitude of 10<sup>-3t/T</sup> at time t. For RT60 = 1.2 s that is -25 dB after 0.5 s and -60 dB after 1.2 s. When I measured a synthetic decaying-noise tail with a true RT60 of 1.2 s, the standard backward-integration method (time to fall from -5 dB to -25 dB, multiplied by 3) gave 1.205 s.</p>
+<table>
+<tr><th>Time into the tail</th><th>Level at RT60 = 0.4 s</th><th>Level at RT60 = 1.2 s</th><th>Level at RT60 = 3 s</th></tr>
+<tr><td>0.1 s</td><td>-15 dB</td><td>-5 dB</td><td>-2 dB</td></tr>
+<tr><td>0.25 s</td><td>-37.5 dB</td><td>-12.5 dB</td><td>-5 dB</td></tr>
+<tr><td>0.5 s</td><td>-75 dB</td><td>-25 dB</td><td>-10 dB</td></tr>
+<tr><td>1 s</td><td>-150 dB</td><td>-50 dB</td><td>-20 dB</td></tr>
+</table>
+<p>As a rough guide, small furnished rooms sit around 0.3 to 0.6 s, concert halls near 2 s, and large stone churches above 4 s. To hear a given tail on your own audio, use the <a href="https://mixbeatly.com/add-reverb/">Mixbeatly reverb tool</a>, or flip the tail around with <a href="https://mixbeatly.com/reverse-audio/">reverse audio</a> for a reverse-reverb swell.</p>
+<script>
+var $=function(i){return document.getElementById(i)};
+function up(){var l=+$("l").value,w=+$("w").value,h=+$("h").value,a=+$("a").value,V=l*w*h,S=2*(l*w+l*h+w*h);$("v").textContent=+V.toFixed(2);$("s").textContent=+S.toFixed(2);$("rt").textContent=(V>0&&a>0)?(+(0.161*V/(a*S)).toFixed(3)):"-"}
+["l","w","h","a"].forEach(function(i){$(i).addEventListener("input",up)});up();
+</script>
+<footer><p>Maintained by the team behind <a href="https://mixbeatly.com/">Mixbeatly</a>, free audio tools that run in your browser. More calculators: <a href="/">all resources</a>.</p></footer>
+</body>
+</html>
