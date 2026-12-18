@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semitone and playback speed calculator: pitch ratio, cents and Hz</title>
+<meta name="description" content="Convert semitones to playback speed and back. See the pitch ratio, cents and the new frequency of A4 for any shift, with a lookup table for slowed and nightcore speeds.">
+<link rel="canonical" href="https://mixbeatly.github.io/semitone-speed-calculator/">
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}
+h1{font-size:1.8rem;line-height:1.2} table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right} th[scope=row],thead th{text-align:left;background:#f4f4f7}
+input{font:inherit;padding:.3rem .5rem;width:7rem} code{background:#f4f4f7;padding:0 .25rem} .box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Semitone and playback speed calculator</h1>
+<p>When you change the speed of a recording the simple way, pitch moves with it. This page converts between the two so you know exactly what a slowed or sped-up version will sound like.</p>
+<div class="box">
+<p><label for="semi">Semitones </label><input id="semi" type="number" step="0.01" value="-2.81"> gives speed <strong id="spd">0.8502x</strong>, ratio <strong id="ratio">0.8502</strong> and A4 at <strong id="hz">374.08 Hz</strong>.</p>
+<p><label for="speed">Playback speed </label><input id="speed" type="number" step="0.01" min="0.1" max="4" value="0.85"> is <strong id="semis2">-2.81 semitones</strong> (<strong id="cents">-281 cents</strong>).</p>
+</div>
+<h2>Semitones to speed</h2>
+<table>
+<caption>Frequency ratio, speed and A4 (440 Hz) after a pitch shift</caption>
+<thead><tr><th>Semitones</th><th>Ratio</th><th>Speed</th><th>A4 becomes (Hz)</th></tr></thead>
+<tbody>
+<tr><th scope="row">-12</th><td>0.5000</td><td>50.0%</td><td>220.00</td></tr>
+<tr><th scope="row">-7</th><td>0.6674</td><td>66.7%</td><td>293.66</td></tr>
+<tr><th scope="row">-5</th><td>0.7492</td><td>74.9%</td><td>329.63</td></tr>
+<tr><th scope="row">-3</th><td>0.8409</td><td>84.1%</td><td>369.99</td></tr>
+<tr><th scope="row">-2</th><td>0.8909</td><td>89.1%</td><td>392.00</td></tr>
+<tr><th scope="row">-1</th><td>0.9439</td><td>94.4%</td><td>415.30</td></tr>
+<tr><th scope="row">+1</th><td>1.0595</td><td>105.9%</td><td>466.16</td></tr>
+<tr><th scope="row">+2</th><td>1.1225</td><td>112.2%</td><td>493.88</td></tr>
+<tr><th scope="row">+3</th><td>1.1892</td><td>118.9%</td><td>523.25</td></tr>
+<tr><th scope="row">+5</th><td>1.3348</td><td>133.5%</td><td>587.33</td></tr>
+<tr><th scope="row">+7</th><td>1.4983</td><td>149.8%</td><td>659.26</td></tr>
+<tr><th scope="row">+12</th><td>2.0000</td><td>200.0%</td><td>880.00</td></tr>
+</tbody>
+</table>
+<h2>Common speeds to semitones</h2>
+<table>
+<caption>Pitch change when speed alone is changed</caption>
+<thead><tr><th>Speed</th><th>Semitones</th><th>Cents</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.75x</th><td>-4.98</td><td>-498</td></tr>
+<tr><th scope="row">0.8x</th><td>-3.86</td><td>-386</td></tr>
+<tr><th scope="row">0.85x</th><td>-2.81</td><td>-281</td></tr>
+<tr><th scope="row">0.9x</th><td>-1.82</td><td>-182</td></tr>
+<tr><th scope="row">1.1x</th><td>+1.65</td><td>+165</td></tr>
+<tr><th scope="row">1.25x</th><td>+3.86</td><td>+386</td></tr>
+<tr><th scope="row">1.5x</th><td>+7.02</td><td>+702</td></tr>
+</tbody>
+</table>
+<h2>The maths</h2>
+<p>An octave is a doubling of frequency and has 12 semitones, so one semitone is a ratio of <code>2^(1/12)</code>, about 1.0595. Shifting by <code>n</code> semitones multiplies frequency by <code>2^(n/12)</code>. When only the playback speed changes, the ratio is the speed itself, so the shift is <code>12 x log2(speed)</code> semitones. One semitone is 100 cents.</p>
+<h2>Keeping pitch or keeping speed</h2>
+<p>If you want slower audio at the original pitch, or a new key at the original speed, you need a tool that treats the two separately. The <a href="https://mixbeatly.com/tempo-changer/">tempo changer</a> changes speed and keeps pitch, and the <a href="https://mixbeatly.com/pitch-shifter/">pitch shifter</a> does the reverse. If you want the pitch to move with the speed on purpose, as in slowed and nightcore edits, use the <a href="https://mixbeatly.com/slowed-reverb/">slowed and reverb tool</a> or the <a href="https://mixbeatly.com/nightcore/">nightcore tool</a>.</p>
+<p><a href="/">More guides and notes</a> from Mixbeatly, free browser music and audio tools.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function fromSemi(){var s=parseFloat($('semi').value); if(isNaN(s))return; var r=Math.pow(2,s/12);
+ $('spd').textContent=r.toFixed(4)+'x'; $('ratio').textContent=r.toFixed(4); $('hz').textContent=(440*r).toFixed(2)+' Hz';}
+function fromSpeed(){var x=parseFloat($('speed').value); if(!(x>0))return; var s=12*Math.log2(x);
+ $('semis2').textContent=s.toFixed(2)+' semitones'; $('cents').textContent=Math.round(s*100)+' cents';}
+$('semi').addEventListener('input',fromSemi); $('speed').addEventListener('input',fromSpeed);
+fromSemi(); fromSpeed();
+})();
+</script>
+</body>
+</html>
