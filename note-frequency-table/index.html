@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musical note frequency table (A4 = 440 Hz) and cents calculator</title>
+<meta name="description" content="Frequencies of all 12 notes in the fourth octave, the C of every octave, and a calculator that finds the nearest note and cents off for any frequency.">
+<link rel="canonical" href="https://mixbeatly.github.io/note-frequency-table/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1f2430}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d5d9e0;padding:.4rem .6rem;text-align:left}th{background:#f2f4f8}input{font:inherit;padding:.3rem .5rem;width:9rem}.calc{background:#f7f8fb;border:1px solid #d5d9e0;border-radius:8px;padding:1rem;margin:1rem 0}a{color:#1a56c4}footer{margin-top:3rem;font-size:.9rem;color:#566}</style>
+</head>
+<body>
+<p><a href="/">Mixbeatly resources</a></p>
+<h1>Musical note frequency table</h1>
+<p>With the standard tuning A4 = 440 Hz, every semitone is a factor of 2<sup>1/12</sup> (about 1.0595) higher than the one below it. Frequency of MIDI note n: <strong>440 x 2<sup>(n-69)/12</sup></strong>. A hundredth of a semitone is one <em>cent</em>: <strong>cents = 1200 x log<sub>2</sub>(f / reference)</strong>.</p>
+<div class="calc"><p><label>Frequency (Hz) <input id="hz" type="number" value="220" step="0.01"></label> is nearest <strong id="nn">A3</strong>, <strong id="cc">0</strong> cents off</p></div>
+<h2>The fourth octave</h2>
+<table>
+<tr><th>Note</th><th>MIDI number</th><th>Frequency</th><th>Ratio to C4</th></tr>
+<tr><td>C4</td><td>60</td><td>261.626 Hz</td><td>x1</td></tr>
+<tr><td>C#4</td><td>61</td><td>277.183 Hz</td><td>x1.0595</td></tr>
+<tr><td>D4</td><td>62</td><td>293.665 Hz</td><td>x1.1225</td></tr>
+<tr><td>D#4</td><td>63</td><td>311.127 Hz</td><td>x1.1892</td></tr>
+<tr><td>E4</td><td>64</td><td>329.628 Hz</td><td>x1.2599</td></tr>
+<tr><td>F4</td><td>65</td><td>349.228 Hz</td><td>x1.3348</td></tr>
+<tr><td>F#4</td><td>66</td><td>369.994 Hz</td><td>x1.4142</td></tr>
+<tr><td>G4</td><td>67</td><td>391.995 Hz</td><td>x1.4983</td></tr>
+<tr><td>G#4</td><td>68</td><td>415.305 Hz</td><td>x1.5874</td></tr>
+<tr><td>A4</td><td>69</td><td>440 Hz</td><td>x1.6818</td></tr>
+<tr><td>A#4</td><td>70</td><td>466.164 Hz</td><td>x1.7818</td></tr>
+<tr><td>B4</td><td>71</td><td>493.883 Hz</td><td>x1.8877</td></tr>
+</table>
+<h2>Every C</h2>
+<table>
+<tr><th>Note</th><th>Frequency</th></tr>
+<tr><td>C1</td><td>32.7 Hz</td></tr>
+<tr><td>C2</td><td>65.41 Hz</td></tr>
+<tr><td>C3</td><td>130.81 Hz</td></tr>
+<tr><td>C4</td><td>261.63 Hz</td></tr>
+<tr><td>C5</td><td>523.25 Hz</td></tr>
+<tr><td>C6</td><td>1046.5 Hz</td></tr>
+<tr><td>C7</td><td>2093 Hz</td></tr>
+</table>
+<p>Each octave doubles the frequency, so A3 is 220 Hz and A5 is 880 Hz.</p>
+<h2>Using the numbers</h2>
+<ul><li>Raising a recording by 12 semitones doubles every frequency in it. Use the <a href="/semitone-speed-calculator/">semitone and playback speed calculator</a> to see what a given speed change does to pitch.</li><li>To shift a track by a few semitones, try the <a href="https://mixbeatly.com/pitch-shifter/">Mixbeatly pitch shifter</a>.</li><li>To check how close your voice is to a note, use the <a href="https://mixbeatly.com/singing-pitch-checker/">singing pitch checker</a>.</li></ul>
+<script>
+var h=document.getElementById("hz"),nn=document.getElementById("nn"),cc=document.getElementById("cc"),N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function u(){var f=parseFloat(h.value);if(isNaN(f)||f<=0){nn.textContent="-";cc.textContent="-";return}var m=69+12*Math.log2(f/440),r=Math.round(m);nn.textContent=N[((r%12)+12)%12]+(Math.floor(r/12)-1);cc.textContent=Math.round((m-r)*100)}
+h.addEventListener("input",u);u();
+</script>
+<footer><p>Maintained by the team behind <a href="https://mixbeatly.com/">Mixbeatly</a>, free audio tools that run in your browser. More calculators: <a href="/">all resources</a>.</p></footer>
+</body>
+</html>
