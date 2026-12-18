@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPM to milliseconds calculator: delay and note times</title>
+<meta name="description" content="Free BPM to milliseconds calculator. Enter a tempo to get note lengths, dotted and triplet delay times and tempo-synced LFO rates.">
+<link rel="canonical" href="https://mixbeatly.github.io/bpm-to-ms/">
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}
+h1{font-size:1.8rem;line-height:1.2} table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right} th[scope=row],thead th{text-align:left;background:#f4f4f7}
+input{font:inherit;padding:.3rem .5rem;width:7rem} code{background:#f4f4f7;padding:0 .25rem}
+</style>
+</head>
+<body>
+<main>
+<h1>BPM to milliseconds calculator</h1>
+<p>Type a tempo to see how long every common note value lasts. Use the straight column for normal delays, the dotted column for the classic dotted-eighth echo, and the triplet column for a rolling feel. The last column turns a note length into the rate of a tempo-synced LFO.</p>
+<p><label for="bpm">Tempo in BPM </label><input id="bpm" type="number" min="20" max="300" step="0.1" value="120"></p>
+<table>
+<caption>Times in milliseconds at <span id="shown">120</span> BPM</caption>
+<thead><tr><th>Note value</th><th>Straight (ms)</th><th>Dotted (ms)</th><th>Triplet (ms)</th><th>LFO rate (Hz)</th></tr></thead>
+<tbody id="rows">
+<tr><th scope="row">Whole note (1/1)</th><td>2000.0</td><td>3000.0</td><td>1333.3</td><td>0.500</td></tr>
+<tr><th scope="row">Half note (1/2)</th><td>1000.0</td><td>1500.0</td><td>666.7</td><td>1.000</td></tr>
+<tr><th scope="row">Quarter note (1/4)</th><td>500.0</td><td>750.0</td><td>333.3</td><td>2.000</td></tr>
+<tr><th scope="row">Eighth note (1/8)</th><td>250.0</td><td>375.0</td><td>166.7</td><td>4.000</td></tr>
+<tr><th scope="row">Sixteenth note (1/16)</th><td>125.0</td><td>187.5</td><td>83.3</td><td>8.000</td></tr>
+<tr><th scope="row">Thirty-second note (1/32)</th><td>62.5</td><td>93.8</td><td>41.7</td><td>16.000</td></tr>
+</tbody>
+</table>
+<h2>How it works</h2>
+<p>One beat lasts <code>60000 / BPM</code> milliseconds. Each note value is a fraction of a beat: a quarter note is one beat, an eighth is half a beat, and so on. A dotted note is 1.5 times its normal length and a triplet is two thirds of it. The LFO rate is <code>1000 / ms</code>, the number of cycles per second if one cycle spans the note.</p>
+<h2>Check the tempo first</h2>
+<p>Every number above depends on the tempo you enter, so it is worth getting that right. If you do not know it, tap along with a <a href="https://mixbeatly.com/tap-tempo/">tap tempo tool</a>, or load the file into a <a href="https://mixbeatly.com/bpm-detector/">BPM detector</a>. To hear the result against a steady pulse, set the same tempo on a <a href="https://mixbeatly.com/metronome/">metronome</a>.</p>
+<p><a href="/">More guides and notes</a> from Mixbeatly, free browser music and audio tools.</p>
+</main>
+<script>
+(function(){
+var notes=[["Whole note (1/1)",4],["Half note (1/2)",2],["Quarter note (1/4)",1],["Eighth note (1/8)",0.5],["Sixteenth note (1/16)",0.25],["Thirty-second note (1/32)",0.125]];
+var input=document.getElementById('bpm'),rows=document.getElementById('rows'),shown=document.getElementById('shown');
+function render(){
+ var bpm=parseFloat(input.value); if(!(bpm>0)) return;
+ shown.textContent=bpm;
+ rows.innerHTML=notes.map(function(n){var ms=60000/bpm*n[1];
+  return '<tr><th scope="row">'+n[0]+'</th><td>'+ms.toFixed(1)+'</td><td>'+(ms*1.5).toFixed(1)+'</td><td>'+(ms*2/3).toFixed(1)+'</td><td>'+(1000/ms).toFixed(3)+'</td></tr>';}).join('');
+}
+input.addEventListener('input',render);
+})();
+</script>
+</body>
+</html>
