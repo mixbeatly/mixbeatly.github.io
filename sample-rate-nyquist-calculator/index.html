@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample rate and Nyquist frequency calculator</title>
+<meta name="description" content="Find the highest frequency a sample rate can capture, the minimum sample rate for a frequency, and where an overly high tone folds back (aliasing).">
+<link rel="canonical" href="https://mixbeatly.github.io/sample-rate-nyquist-calculator/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1f2430}h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d5d9e0;padding:.4rem .6rem;text-align:left}th{background:#f2f4f8}input{font:inherit;padding:.3rem .5rem;width:9rem}.calc{background:#f7f8fb;border:1px solid #d5d9e0;border-radius:8px;padding:1rem;margin:1rem 0}a{color:#1a56c4}footer{margin-top:3rem;font-size:.9rem;color:#566}</style>
+</head>
+<body>
+<p><a href="/">Mixbeatly resources</a></p>
+<h1>Sample rate and Nyquist frequency calculator</h1>
+<p>A digital recording can only capture frequencies up to half its sample rate. That limit is the <strong>Nyquist frequency</strong>: <strong>Nyquist = sample rate / 2</strong>. Humans hear up to about 20 kHz, which is why 44.1 kHz (Nyquist 22,050 Hz) became the standard for music.</p>
+<div class="calc"><p><label>Sample rate (Hz) <input id="sr" type="number" value="44100"></label> captures up to <strong id="ny">22050</strong> Hz</p><p><label>Tone frequency (Hz) <input id="fq" type="number" value="30000"></label> at that sample rate is heard as <strong id="al">14100</strong> Hz</p></div>
+<h2>Common sample rates</h2>
+<table>
+<tr><th>Sample rate</th><th>Nyquist frequency</th><th>16-bit mono size per minute</th><th>Typical use</th></tr>
+<tr><td>8,000 Hz</td><td>4,000 Hz</td><td>0.96 MB</td><td>Telephone-quality speech</td></tr>
+<tr><td>11,025 Hz</td><td>5,512.5 Hz</td><td>1.32 MB</td><td>Low-rate speech and old samples</td></tr>
+<tr><td>16,000 Hz</td><td>8,000 Hz</td><td>1.92 MB</td><td>Wideband speech and voice assistants</td></tr>
+<tr><td>22,050 Hz</td><td>11,025 Hz</td><td>2.65 MB</td><td>Half of CD rate</td></tr>
+<tr><td>32,000 Hz</td><td>16,000 Hz</td><td>3.84 MB</td><td>Some broadcast and DV audio</td></tr>
+<tr><td>44,100 Hz</td><td>22,050 Hz</td><td>5.29 MB</td><td>CD audio and most music downloads</td></tr>
+<tr><td>48,000 Hz</td><td>24,000 Hz</td><td>5.76 MB</td><td>Video and film production</td></tr>
+<tr><td>88,200 Hz</td><td>44,100 Hz</td><td>10.58 MB</td><td>High-resolution music (2 x 44.1 kHz)</td></tr>
+<tr><td>96,000 Hz</td><td>48,000 Hz</td><td>11.52 MB</td><td>High-resolution recording</td></tr>
+</table>
+<h2>What happens above the Nyquist frequency</h2>
+<p>A tone above Nyquist is not simply lost: it folds back (aliases) to a lower frequency. At 44,100 Hz, a 30,000 Hz tone shows up at 44,100 - 30,000 = 14,100 Hz. Converters filter out such frequencies before sampling for exactly this reason. Remember it if you ever downsample a file: converting 48 kHz to 22.05 kHz permanently removes everything above 11,025 Hz.</p>
+<h2>Choosing a sample rate</h2>
+<ul><li>Speech and voice memos: 16 to 22.05 kHz is enough, and it halves the file size compared with 44.1 kHz at the same bit depth.</li><li>Music for listening: 44.1 kHz.</li><li>Video work: 48 kHz, to match the rest of the project.</li></ul>
+<p>You can change a file's sample rate, switch it to mono or stereo and save it as MP3 or WAV with the <a href="https://mixbeatly.com/audio-converter/">Mixbeatly audio converter</a>. To pull audio out of a video first, use <a href="https://mixbeatly.com/video-to-audio/">video to audio</a>. See also the <a href="/audio-file-size-calculator/">audio file size calculator</a> for sizes by format.</p>
+<script>
+var s=document.getElementById("sr"),n=document.getElementById("ny"),q=document.getElementById("fq"),al=document.getElementById("al");
+function up(){var sv=parseFloat(s.value),fv=parseFloat(q.value);n.textContent=isNaN(sv)?"-":(sv/2).toString();if(isNaN(sv)||isNaN(fv)||sv<=0){al.textContent="-";return}var m=((fv%sv)+sv)%sv;var f=m>sv/2?sv-m:m;al.textContent=(+f.toFixed(2)).toString()}
+s.addEventListener("input",up);q.addEventListener("input",up);up();
+</script>
+<footer><p>Maintained by the team behind <a href="https://mixbeatly.com/">Mixbeatly</a>, free audio tools that run in your browser. More calculators: <a href="/">all resources</a>.</p></footer>
+</body>
+</html>
