@@ -35,3 +35,15 @@ Use a **tempo changer**, not a plain speed control. A speed control changes pitc
 | How do I slow it down? | Tempo changer | 70 to 90 percent sounds cleanest |
 
 All of these tools run in the browser, with no sign-up, and the audio never leaves your device.
+
+## Calculators and charts on this site
+
+**Timing:** [BPM to milliseconds](/bpm-to-ms/) · [swing calculator](/swing-calculator/) · [loop length](/loop-length-calculator/) · [metronome practice ladder](/metronome-practice-ladder/) · [polyrhythm trainer](/polyrhythm-trainer/)
+
+**Pitch and keys:** [Camelot wheel chart](/camelot-wheel-chart/) · [capo chart](/capo-chart/) · [semitones and speed](/semitone-speed-calculator/) · [slowed and sped up](/slowed-and-sped-up-calculator/) · [note frequency table](/note-frequency-table/)
+
+**Tuning notes:** [ukulele](/ukulele-tuning-notes/) · [violin, viola and cello](/violin-tuning-notes/) · [bass guitar](/bass-tuning-notes/)
+
+**Sound and files:** [latency and distance](/audio-latency-distance/) · [reverb time](/rt60-reverb-time-calculator/) · [decibels to amplitude](/db-to-amplitude-converter/) · [sample rate and Nyquist](/sample-rate-nyquist-calculator/) · [audio file size](/audio-file-size-calculator/)
+
+**Drum patterns:** [eight playable 16-step grooves](https://mixbeatly-grooves.netlify.app/)
