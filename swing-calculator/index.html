@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing calculator: swing percent to milliseconds</title>
+<meta name="description" content="Convert a swing setting to milliseconds at any tempo, and translate between the 0-based and 50-based swing scales used by different sequencers.">
+<link rel="canonical" href="https://mixbeatly.github.io/swing-calculator/">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}h1{font-size:1.8rem;line-height:1.2}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right}th[scope=row],thead th{text-align:left;background:#f4f4f7}input,select,button{font:inherit;padding:.3rem .5rem}input{width:6rem}button{cursor:pointer}.box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}</style>
+</head>
+<body>
+<main>
+<h1>Swing calculator</h1>
+<p>Swing delays every second sixteenth note. How late that note arrives depends on the tempo, so the same percentage feels different at 84 BPM and at 140 BPM. Enter a tempo to see the delay in milliseconds.</p>
+<div class="box"><label for="b">Tempo (BPM) </label><input id="b" type="number" min="40" max="220" value="90"> One sixteenth lasts <strong id="s">166.7</strong> ms</div>
+<table><thead><tr><th>Swing (0-based)</th><th>Same swing (50-based)</th><th>Delay</th><th>Feel</th></tr></thead><tbody id="r"></tbody></table>
+<h2>Why there are two scales</h2>
+<p>Some sequencers count from 0 percent, where 0 means straight. Others, following classic drum machines, count from 50 percent, where 50 means the pair of sixteenths is split evenly. To convert, halve the 0-based number and add 50. A full triplet shuffle is about 33 on the first scale and 67 on the second.</p>
+<h2>Choosing a value</h2>
+<p>For lo-fi and boom bap, 10 to 20 percent is a good place to start. House often needs less, around 5 to 8. Set the hats first and listen for the point where the groove leans without sounding late. The <a href="https://mixbeatly.com/beat-maker/">Mixbeatly beat maker</a> uses the 0-based scale from 0 to 30, so you can type in the numbers from the first column. We make that tool.</p>
+<p>Related: <a href="/bpm-to-ms/">BPM to milliseconds</a> and <a href="/loop-length-calculator/">loop length calculator</a>.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function c(){var b=+$('b').value;if(!(b>0))return;var s=15000/b;$('s').textContent=s.toFixed(1);var f={0:'Straight',5:'Barely there',10:'Light',15:'Relaxed',20:'Clearly swung',25:'Heavy',30:'Close to a shuffle'};$('r').innerHTML=Object.keys(f).map(function(p){return '<tr><th scope="row">'+p+'%</th><td>'+(50+p/2)+'%</td><td>'+(s*p/100).toFixed(1)+' ms</td><td>'+f[p]+'</td></tr>'}).join('')}$('b').oninput=c;c();
+})();
+</script>
+</body>
+</html>

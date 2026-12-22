@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capo chart: what key are you really in?</title>
+<meta name="description" content="Find the sounding key for any open chord shape and capo fret, or see which capo positions let you play a song in a given key with easy shapes.">
+<link rel="canonical" href="https://mixbeatly.github.io/capo-chart/">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}h1{font-size:1.8rem;line-height:1.2}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right}th[scope=row],thead th{text-align:left;background:#f4f4f7}input,select,button{font:inherit;padding:.3rem .5rem}input{width:6rem}button{cursor:pointer}.box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}</style>
+</head>
+<body>
+<main>
+<h1>Capo chart and calculator</h1>
+<p>A capo raises every string by one semitone per fret. If you play G shapes with a capo on fret 2, the guitar sounds in A. Pick a shape and a fret, or read the full chart below.</p>
+<div class="box"><label for="k">Shapes in </label><select id="k"><option>G<option>C<option>D<option>A<option>E</select> <label for="f">capo on fret </label><input id="f" type="number" min="0" max="11" value="2"> sounds in <strong id="o">A</strong></div>
+<table><thead><tr><th>Capo</th><th>G shapes</th><th>C shapes</th><th>D shapes</th><th>A shapes</th><th>E shapes</th></tr></thead><tbody id="r"></tbody></table>
+<h2>Going the other way</h2>
+<p>Suppose a singer wants B flat. Look down the columns until you find it: G shapes at fret 3, or A shapes at fret 1. Fret 3 usually gives a brighter sound, and fret 1 leaves more of the neck free.</p>
+<h2>If you do not know the song's key</h2>
+<p>Upload the recording to a <a href="https://mixbeatly.com/key-finder/">key finder</a> and use the result as your target. If the song sits between two keys because it was mastered slightly fast or slow, <a href="https://mixbeatly.com/pitch-shifter/">shift its pitch</a> to the nearer one and practise with that copy. Both tools are ours, and free.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var N=['C','D\u266d','D','E\u266d','E','F','F\u266f','G','A\u266d','A','B\u266d','B'],K={G:7,C:0,D:2,A:9,E:4};function n(k,f){return N[(K[k]+f)%12]}function c(){$('o').textContent=n($('k').value,Math.max(0,Math.min(11,+$('f').value||0)))}$('k').onchange=c;$('f').oninput=c;var h='';for(var i=0;i<=9;i++){h+='<tr><th scope="row">'+(i||'None')+'</th>'+Object.keys(K).map(function(k){return '<td>'+n(k,i)+'</td>'}).join('')+'</tr>'}$('r').innerHTML=h;c();
+})();
+</script>
+</body>
+</html>

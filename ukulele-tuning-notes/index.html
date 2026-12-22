@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukulele tuning notes and frequencies (GCEA, low G, baritone)</title>
+<meta name="description" content="The note and frequency of every ukulele string in standard, low G and baritone tuning, with a tone to tune against.">
+<link rel="canonical" href="https://mixbeatly.github.io/ukulele-tuning-notes/">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}h1{font-size:1.8rem;line-height:1.2}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right}th[scope=row],thead th{text-align:left;background:#f4f4f7}input,select,button{font:inherit;padding:.3rem .5rem}input{width:6rem}button{cursor:pointer}.box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}</style>
+</head>
+<body>
+<main>
+<h1>Ukulele tuning notes</h1>
+<p>Soprano, concert and tenor ukuleles share one standard tuning: G C E A. The G string is higher than the C string next to it, which surprises people who come from guitar.</p>
+<table><caption>Standard tuning (high G)</caption><thead><tr><th>String</th><th>Note</th><th>Frequency</th><th>Listen</th></tr></thead><tbody>
+<tr><th scope="row">4th</th><td>G4</td><td>392.00 Hz</td><td><button type="button" data-f="392">Play</button></td></tr>
+<tr><th scope="row">3rd</th><td>C4</td><td>261.63 Hz</td><td><button type="button" data-f="261.63">Play</button></td></tr>
+<tr><th scope="row">2nd</th><td>E4</td><td>329.63 Hz</td><td><button type="button" data-f="329.63">Play</button></td></tr>
+<tr><th scope="row">1st</th><td>A4</td><td>440.00 Hz</td><td><button type="button" data-f="440">Play</button></td></tr>
+</tbody></table>
+<table><caption>Low G and baritone</caption><thead><tr><th>String</th><th>Note</th><th>Frequency</th><th>Listen</th></tr></thead><tbody>
+<tr><th scope="row">Low G (replaces 4th)</th><td>G3</td><td>196.00 Hz</td><td><button type="button" data-f="196">Play</button></td></tr>
+<tr><th scope="row">Baritone 4th</th><td>D3</td><td>146.83 Hz</td><td><button type="button" data-f="146.83">Play</button></td></tr>
+<tr><th scope="row">Baritone 3rd</th><td>G3</td><td>196.00 Hz</td><td><button type="button" data-f="196">Play</button></td></tr>
+<tr><th scope="row">Baritone 2nd</th><td>B3</td><td>246.94 Hz</td><td><button type="button" data-f="246.94">Play</button></td></tr>
+<tr><th scope="row">Baritone 1st</th><td>E4</td><td>329.63 Hz</td><td><button type="button" data-f="329.63">Play</button></td></tr>
+</tbody></table>
+<h2>Tuning by ear</h2>
+<ol><li>Tune the 1st string to A using the button above.</li><li>Fret the 2nd string at fret 5. It should match the open 1st string.</li><li>Fret the 3rd string at fret 4. It should match the open 2nd string.</li><li>Fret the 2nd string at fret 3. It should match the open 4th string in high G tuning.</li></ol>
+<h2>Why it drifts</h2>
+<p>New nylon or fluorocarbon strings stretch for days. Tune up to the note rather than down to it, so the tuner gear holds the tension, and expect to retune several times in the first week. For a quicker check, our <a href="https://mixbeatly.com/ukulele-tuner/">ukulele tuner</a> listens through the microphone and shows how far each string is off.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var ctx;function tone(f){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+2.5);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+2.5)}document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){tone(+b.dataset.f)}});
+})();
+</script>
+</body>
+</html>

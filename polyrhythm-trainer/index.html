@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyrhythm trainer: hear and see 3 against 2, 4 against 3</title>
+<meta name="description" content="Play two rhythms against each other in the browser and see where the hits line up. Start with 3 against 2 and work up to 5 against 4.">
+<link rel="canonical" href="https://mixbeatly.github.io/polyrhythm-trainer/">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}h1{font-size:1.8rem;line-height:1.2}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right}th[scope=row],thead th{text-align:left;background:#f4f4f7}input,select,button{font:inherit;padding:.3rem .5rem}input{width:6rem}button{cursor:pointer}.box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}</style>
+</head>
+<body>
+<main>
+<h1>Polyrhythm trainer</h1>
+<p>A polyrhythm is two even pulses that share a start point but divide the bar differently. Hearing them together is easier when you can also see which hits land at the same time.</p>
+<div class="box"><label for="a">High sound </label><input id="a" type="number" min="2" max="9" value="3"> <label for="b">against low sound </label><input id="b" type="number" min="2" max="9" value="2"> <label for="t">bars per minute </label><input id="t" type="number" min="10" max="60" value="30"> <button id="p" type="button">Play</button><pre id="g" style="overflow-x:auto;font-size:1.1rem"></pre></div>
+<h2>Learning 3 against 2</h2>
+<ol><li>Tap both hands on beat one.</li><li>The order after that is: right, left, right, where the right hand plays three. Say “hot cup of tea” evenly over the bar and the four words line up with the four hits.</li><li>Keep the low pulse in your foot and let the hand float over it.</li></ol>
+<h2>Learning 4 against 3</h2>
+<p>Set the numbers to 4 and 3 and slow down to 15 bars per minute. The grid has 12 columns, the smallest number both 4 and 3 divide into. Count the columns out loud and clap only on the marked ones.</p>
+<h2>Next step</h2>
+<p>When it feels stable, practise one part against a steady click. Our <a href="https://mixbeatly.com/metronome/">online metronome</a> has subdivisions and accents for that, and the <a href="https://mixbeatly.com/drum-pad-lessons/">lessons for drum pads</a> help with splitting two parts between your hands.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var ctx,tm=0,nx;function v(i){return Math.max(2,Math.min(9,Math.round(+$(i).value)||2))}function gcd(x,y){return y?gcd(y,x%y):x}function draw(){var a=v('a'),b=v('b'),l=a*b/gcd(a,b),r=function(n){var s='';for(var i=0;i<l;i++)s+=(i%(l/n)==0?'\u25cf':'\u00b7')+' ';return s};$('g').textContent='high '+r(a)+'\nlow  '+r(b)}function hit(t,f){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.09)}function sch(){while(nx<ctx.currentTime+.3){var bar=60/Math.max(10,Math.min(60,+$('t').value||30)),a=v('a'),b=v('b'),i;for(i=0;i<a;i++)hit(nx+bar*i/a,1200);for(i=0;i<b;i++)hit(nx+bar*i/b,500);nx+=bar}}$('p').onclick=function(){if(tm){clearInterval(tm);tm=0;ctx.close();ctx=0;this.textContent='Play';return}ctx=new (window.AudioContext||window.webkitAudioContext)();nx=ctx.currentTime+.1;sch();tm=setInterval(sch,100);this.textContent='Stop'};$('a').oninput=$('b').oninput=draw;draw();
+})();
+</script>
+</body>
+</html>

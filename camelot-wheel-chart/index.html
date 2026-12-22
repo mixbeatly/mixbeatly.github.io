@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camelot wheel chart: keys, codes and what mixes</title>
+<meta name="description" content="All 24 keys with their Camelot codes. Pick a key to see the neighbouring keys that usually blend well in a DJ mix or mashup.">
+<link rel="canonical" href="https://mixbeatly.github.io/camelot-wheel-chart/">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}h1{font-size:1.8rem;line-height:1.2}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right}th[scope=row],thead th{text-align:left;background:#f4f4f7}input,select,button{font:inherit;padding:.3rem .5rem}input{width:6rem}button{cursor:pointer}.box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}</style>
+</head>
+<body>
+<main>
+<h1>Camelot wheel chart</h1>
+<p>The Camelot wheel gives each key a number from 1 to 12 and a letter: A for minor, B for major. Two tracks tend to blend when their codes are the same, one number apart, or share a number with the other letter. Pick the key of your first track.</p>
+<div class="box"><label for="k">Track key </label><select id="k"></select><p id="o"></p></div>
+<table><thead><tr><th>Number</th><th>Minor (A)</th><th>Major (B)</th></tr></thead><tbody id="r"></tbody></table>
+<h2>Why neighbours work</h2>
+<p>Each step around the wheel is a perfect fifth, so neighbouring keys share six of their seven notes. Moving between A and B on the same number goes to the relative major or minor, which shares all seven.</p>
+<h2>Before you trust the chart</h2>
+<p>Key detection can confuse a key with its relative, so check by ear. You need the key and the tempo of each track. Our <a href="https://mixbeatly.com/key-finder/">song key finder</a> reports both, along with the Camelot code, and offers a second suggestion when it is unsure. If the keys clash by a semitone, a small pitch change on one track is often enough. See the <a href="/semitone-speed-calculator/">semitone and speed calculator</a> for the maths.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var m=['A\u266d','E\u266d','B\u266d','F','C','G','D','A','E','B','F\u266f','D\u266d'],M=['B','F\u266f','D\u266d','A\u266d','E\u266d','B\u266d','F','C','G','D','A','E'];function nm(i,a){return a=='A'?m[i-1]+' minor':M[i-1]+' major'}var h='',s='';for(var i=1;i<=12;i++){h+='<tr><th scope="row">'+i+'</th><td>'+nm(i,'A')+'</td><td>'+nm(i,'B')+'</td></tr>';s+='<option value="'+i+'A">'+nm(i,'A')+' ('+i+'A)</option><option value="'+i+'B">'+nm(i,'B')+' ('+i+'B)</option>'}$('r').innerHTML=h;$('k').innerHTML=s;$('k').value='8A';function c(){var v=$('k').value,i=parseInt(v),a=v.slice(-1),b=a=='A'?'B':'A',d=i==1?12:i-1,u=i==12?1:i+1;$('o').textContent='Try: '+[[i,a],[d,a],[u,a],[i,b]].map(function(x){return nm(x[0],x[1])+' ('+x[0]+x[1]+')'}).join(', ')}$('k').onchange=c;c();
+})();
+</script>
+</body>
+</html>

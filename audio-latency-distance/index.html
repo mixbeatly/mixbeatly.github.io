@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio latency calculator: milliseconds, buffer size and distance</title>
+<meta name="description" content="Turn a buffer size into milliseconds and into distance from a speaker, to judge whether a delay is playable.">
+<link rel="canonical" href="https://mixbeatly.github.io/audio-latency-distance/">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#1b1b1f}h1{font-size:1.8rem;line-height:1.2}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:right}th[scope=row],thead th{text-align:left;background:#f4f4f7}input,select,button{font:inherit;padding:.3rem .5rem}input{width:6rem}button{cursor:pointer}.box{background:#f4f4f7;padding:.8rem 1rem;border-radius:.4rem}</style>
+</head>
+<body>
+<main>
+<h1>Audio latency calculator</h1>
+<p>Sound travels about 34 cm in one millisecond. That makes latency easy to picture: 10 ms is like standing 3.4 metres from your amp, which most players do without noticing.</p>
+<div class="box"><label for="n">Buffer (samples) </label><select id="n"><option>64<option>128<option selected>256<option>512<option>1024<option>2048</select> <label for="r">at </label><select id="r"><option value="44100">44.1 kHz<option value="48000" selected>48 kHz<option value="96000">96 kHz</select><p>One buffer: <strong id="m"></strong> ms, like standing <strong id="d"></strong> m from the speaker.</p></div>
+<table><thead><tr><th>Delay</th><th>Distance</th><th>What it is like</th></tr></thead><tbody><tr><th scope="row">3 ms</th><td>1.0 m</td><td>Headphones on a good audio interface</td></tr><tr><th scope="row">10 ms</th><td>3.4 m</td><td>Comfortable for most drumming and keys</td></tr><tr><th scope="row">20 ms</th><td>6.9 m</td><td>Fast finger drumming starts to feel soft</td></tr><tr><th scope="row">50 ms</th><td>17 m</td><td>Clearly late</td></tr><tr><th scope="row">150 ms</th><td>51 m</td><td>Possible over Bluetooth, not playable</td></tr></tbody></table>
+<h2>What the number leaves out</h2>
+<p>The figure is for one output buffer. Real delay also includes the input buffer if you record, converter time, the operating system mixer and any wireless link. Treat it as the minimum.</p>
+<h2>How to lower it</h2>
+<ol><li>Use wired headphones. This guide explains <a href="https://mixbeatly.com/blog/reduce-audio-delay-bluetooth/">why Bluetooth audio lags</a> and what helps.</li><li>Close other heavy tabs so the browser can keep a small buffer.</li><li>Test by playing short, sharp sounds, for example on the <a href="https://mixbeatly.com/">drum pad on our home page</a>. Sustained sounds hide latency.</li></ol>
+<p>Related: <a href="/sample-rate-nyquist-calculator/">sample rate and Nyquist calculator</a>.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function c(){var m=1000*$('n').value/$('r').value;$('m').textContent=m.toFixed(1);$('d').textContent=(m*.343).toFixed(1)}$('n').onchange=$('r').onchange=c;c();
+})();
+</script>
+</body>
+</html>
